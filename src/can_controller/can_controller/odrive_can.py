@@ -78,8 +78,8 @@ class ODriveCan(Node):
         self.last_vel_sent = [0.0, 0.0]
         self.timed_out = True
 
-        self.can_bus = self.create_publisher(CanMessage, 'can_bus_to_controller', 50)
-        self.create_subscription(CanMessage, 'can_messages_received', self.received_callback, 100)
+        self.can_bus = self.create_publisher(CanMessage, 'can_bus_to_controller_1', 50)
+        self.create_subscription(CanMessage, 'can_messages_received_1', self.received_callback, 100)
         self.create_subscription(BLDCPositionCommand, 'arm_position_commands', self.arm_position_command, 10)
         self.status_pub = self.create_publisher(BLDCStatus, 'arm_bldc_status', 10)
         self.create_service(Trigger, '~/rearm', self.rearm_callback)

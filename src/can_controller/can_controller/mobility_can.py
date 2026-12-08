@@ -162,9 +162,7 @@ class MobilityCan(Node):
                     for i in range(4):
                         if(node == nodes[i]):
                             self.explicit_magn_vals[i] = int.from_bytes(data[0:2], byteorder='little', signed=True)
-                            self.imu_check[i] = data[2]
-                            self.explicit_imu_vals[i] = int.from_bytes(data[3:5], byteorder='little', signed=True)
-                            self.magn_check[i] = data[5]
+                            self.explicit_imu_vals[i] = int.from_bytes(data[2:4], byteorder='little', signed=True)
 
             elif msgtype == arb.limit_switch:
                 for i in range(4):

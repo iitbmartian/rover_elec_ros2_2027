@@ -83,9 +83,9 @@ class ArmCalibrate(Node):
         self.brake_cmd = [True, True]   # re-published at 10 Hz (arm_brakes treats releases as a lease)
         self.lock = threading.Lock()
 
-        self.can_pub = self.create_publisher(CanMessage, 'can_bus_to_controller', 10)
+        self.can_pub = self.create_publisher(CanMessage, 'can_bus_to_controller_1', 10)
         self.brake_pub = self.create_publisher(ArmBrake, 'arm_brake_commands', 10)
-        self.create_subscription(CanMessage, 'can_messages_received', self.can_cb, 100)
+        self.create_subscription(CanMessage, 'can_messages_received_1', self.can_cb, 100)
         self.create_subscription(ArmBrakeState, 'arm_brake_state', self.brake_state_cb, 10)
         self.create_timer(0.1, self.publish_brakes)
 

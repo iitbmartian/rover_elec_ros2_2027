@@ -28,7 +28,8 @@ setup(
             'mobility_can = can_controller.mobility_can:main',
             'odrive_can = can_controller.odrive_can:main',
             'wrist_can = can_controller.wrist_can:main',
-            'base_can = can_controller.base_can:main'
+            'base_can = can_controller.base_can:main',
+            'can_controller_1 = can_controller.can_controller_1:main'
         ],
     },
 )
