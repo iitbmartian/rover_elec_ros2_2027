@@ -12,7 +12,7 @@ FR = 1
 FL = 2
 BR = 3
 BL = 4
-Wrist = 5
+Wrist = 9   # was 5; moved because ODrive elbow uses node 5 (arb ids 0xA0-0xBF)
 
 # Message Types for mobility
 
@@ -68,14 +68,16 @@ ip link show vcan0 {to check whether its up}
 
 
 # ODrive Nodes
-# Node ID
-BLDC1 = 6
-BLDC2 = 7
+# Node ID (must match axis0.config.can.node_id on each ODrive)
+BLDC1 = 6   # shoulder
+BLDC2 = 5   # elbow
+ODRIVE_BROADCAST = 0x3F
 
 # Message Types
 heartbeat_odr = 0b00001
 estop = 0b00010
 get_error = 0b00011
+address_odr = 0b00110 # Address: RTR/empty request -> reply <B node_id, 6 bytes serial (LE)
 rxsdo = 0b00100 # read / access / write to anything from flat_endpoints.json
 txsdo = 0b00101 # response to txsdo
 address = 0b00110
@@ -85,7 +87,7 @@ set_controller_mode = 0b01011
 set_input_pos = 0b01100 # 0CC#0000000000000000
 set_input_vel = 0b01101
 set_input_torque = 0b01110
-reboot = 0b10110
+reboot = 0b10110 # payload <B action: 0 reboot, 1 save_configuration, 2 erase_configuration (fw >= 0.6.9)
 clear_errors = 0b11000 # payload: <B identify (0)
 
 # Linear Base

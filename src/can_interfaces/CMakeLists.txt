@@ -25,6 +25,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/WristEncoders.msg"
   "msg/BasePositionCommand.msg"
   "msg/BasePosition.msg"
+  "msg/BLDCStatus.msg"
 )
 
 if(BUILD_TESTING)
