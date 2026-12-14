@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>wheel_node_test_kf_f411</name>
+  <version>0.0.0</version>
+  <description>
+    Single-wheel (FL-default, runtime-switchable) KF test rig on F411 -
+    "all that should exist is me, the kf, and the wheel". NO IK (no
+    VroomVroom), NO PID, NO target/error/control law of any kind - the
+    joystick is mapped DIRECTLY to a motor pwm (wheel_teleop_node.py),
+    and the STM32's own EKF runs completely independently, observed
+    only. PLUS, ported from wheel_node_test_kf_F401: gyro+accelerometer
+    complementary-filter fusion for the rate measurement, a runtime
+    IMU-axis select (TUNE_EKF index 8), and a runtime wheel-identity
+    select (SET_WHEEL_ID) - see track.md.
+    `can_interfaces` below MUST resolve to iitbmartian_hasCANstuff's copy
+    (MobilityDataFL/DriveCommand), NOT rover_ws's - see README.
+  </description>
+  <maintainer email="emphiasarmlorn@gmail.com">aaravb</maintainer>
+  <license>TODO: License declaration</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>wheel_node_test_kf_f411_interfaces</depend>
+  <depend>can_interfaces</depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+  <exec_depend>joy</exec_depend>
+</package>
