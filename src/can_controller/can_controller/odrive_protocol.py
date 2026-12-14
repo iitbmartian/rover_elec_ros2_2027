@@ -1,4 +1,4 @@
-"""ODrive CANSimple helpers (firmware 0.6.x) shared by odrive_can and arm_control/arm_calibrate.
+"""ODrive CANSimple helpers (firmware 0.6.x) used by odrive_can.
 
 Arbitration id = node_id << 5 | cmd_id, which is exactly what arbitration_id.make_arbitration_id
 builds, so ODrive frames go through can_controller like everything else.
@@ -15,6 +15,7 @@ AXIS_STATE_FULL_CALIBRATION_SEQUENCE = 3
 AXIS_STATE_MOTOR_CALIBRATION = 4
 AXIS_STATE_ENCODER_OFFSET_CALIBRATION = 7
 AXIS_STATE_CLOSED_LOOP_CONTROL = 8
+AXIS_STATE_LOCKIN_SPIN = 9
 AXIS_STATE_HARMONIC_CALIBRATION = 15
 
 AXIS_STATE_NAMES = {
@@ -39,6 +40,8 @@ PROCEDURE_RESULT_NAMES = {
 CONTROL_MODE_VELOCITY = 2
 CONTROL_MODE_POSITION = 3
 INPUT_MODE_PASSTHROUGH = 1
+INPUT_MODE_VEL_RAMP = 2
+INPUT_MODE_TRAP_TRAJ = 5
 
 # Reboot actions
 REBOOT_ACTION_REBOOT = 0
@@ -136,6 +139,11 @@ def set_axis_state(state):
 
 def set_controller_mode(control_mode, input_mode=INPUT_MODE_PASSTHROUGH):
     return arb.set_controller_mode, list(struct.pack('<II', control_mode, input_mode))
+
+
+def set_input_pos(pos_turns):
+    # '<fhh': pos [turns], Vel_FF, Torque_FF (both 0)
+    return arb.set_input_pos, list(struct.pack('<fhh', pos_turns, 0, 0))
 
 
 def set_input_vel(vel_turns_s, torque_ff=0.0):

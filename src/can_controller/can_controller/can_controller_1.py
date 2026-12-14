@@ -17,12 +17,12 @@ import time
 # abstraction entirely and have everything run one level down.
 
 # Parameters:
-#   channel   (default can0)       -> use vcan0 for testing without hardware
+#   channel   (default can1)       -> use vcan0 for testing without hardware
 #   interface (default socketcan)
 #   stale_tx_s (default 0.2)       -> queued frames older than this are dropped instead of sent late
 #
 # SocketCAN lets several processes open the same interface, so this node and the one process
-# that uses the odrive python package (arm_brakes) can both be on can0 at the same time.
+# that uses the odrive python package (arm_brakes) can both be on can1 at the same time.
 
 # testing:
 # ttl -> give commands and disconnect ros2 and it should stop
@@ -31,7 +31,7 @@ import time
 
 class CAN_Controller(Node):
     def __init__(self):
-        super().__init__('CAN_Controller')
+        super().__init__('CAN_Controller_1')
 
         self.declare_parameter('channel', 'can1')
         self.declare_parameter('interface', 'socketcan')

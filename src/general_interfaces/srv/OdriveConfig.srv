@@ -1,0 +1,8 @@
+# arm_odrive_config (served by arm_brakes): write ODrive properties with the odrive package,
+# for the things CANSimple can't set.
+uint8 joint          # 0 shoulder, 1 elbow
+string config_json   # {"path": value}, e.g. {"axis0.controller.config.vel_ramp_rate": 50.0}
+bool save            # save_configuration() afterwards (the ODrive reboots)
+---
+bool success
+string message

@@ -13,13 +13,13 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', glob.glob('launch/*.launch.py')),
-        ('share/' + package_name + '/rviz', glob.glob('rviz/*.rviz')),
+        ('share/' + package_name + '/web', glob.glob('web/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='ritvik',
     maintainer_email='ritviknainawatee3@gmail.com',
-    description='TODO: Package description',
+    description='Shoulder/elbow ODrive control: brakes, browser GUI, command-line tool',
     license='TODO: License declaration',
     extras_require={
         'test': [
@@ -28,13 +28,9 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'odrive_testing = arm_control.odrive_testing:main',
             'arm_brakes = arm_control.arm_brakes:main',
-            'arm_ik = arm_control.arm_ik:main',
-            'joint_state_bridge = arm_control.joint_state_bridge:main',
-            'wrist_controller = arm_control.wrist_controller:main',
-            'arm_test = arm_control.arm_test:main',
-            'arm_calibrate = arm_control.arm_calibrate:main',
+            'arm_gui = arm_control.arm_gui:main',
+            'arm_cmd = arm_control.arm_cmd:main',
         ],
     },
 )

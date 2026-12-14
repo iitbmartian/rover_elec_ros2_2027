@@ -3,24 +3,18 @@
 <package format="3">
   <name>arm_control</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Shoulder/elbow ODrive control: brakes, browser GUI, command-line tool</description>
   <maintainer email="ritviknainawatee3@gmail.com">ritvik</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_python</buildtool_depend>
 
   <depend>rclpy</depend>
-  <depend>std_msgs</depend>
-  <depend>sensor_msgs</depend>
   <depend>ament_index_python</depend>
   <depend>general_interfaces</depend>
   <depend>can_interfaces</depend>
   <depend>can_controller</depend>
-  <exec_depend>rcl_interfaces</exec_depend>
-  <exec_depend>arm_urdf_files</exec_depend>
-  <exec_depend>robot_state_publisher</exec_depend>
-  <exec_depend>joint_state_publisher_gui</exec_depend>
-  <exec_depend>rviz2</exec_depend>
+  <!-- the odrive package (arm_brakes) comes from ~/odrive_venv, see launch/arm.launch.py -->
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

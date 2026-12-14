@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Arm</title>
+<style>
+  body { font-family: sans-serif; margin: 12px; }
+  .joint { display: inline-block; vertical-align: top; border: 1px solid #999; padding: 8px; margin: 4px; width: 440px; }
+  .row { margin: 6px 0; }
+  input[type=number] { width: 70px; }
+  #kill { background: #d00; color: #fff; font-size: 22px; padding: 10px 30px; }
+  #msg { margin: 8px 0; font-family: monospace; }
+  pre { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="row">
+  <button id="kill" onclick="send('both', 'kill')">KILL</button>
+  <button onclick="send('both', 'zero')">Both links vertical now (set zero)</button>
+  ramp <input type="number" id="ramp"> deg/s&sup2; <button onclick="send('both', 'ramp', val('ramp'))">set</button>
+  <span id="link"></span>
+</div>
+<div id="msg"></div>
+<div id="joints"></div>
+
+<script>
+const JOINTS = ['shoulder', 'elbow'];
+const val = id => document.getElementById(id).value;
+
+function send(joint, cmd, value = 0, current = 0, text = '') {
+  fetch('/cmd', {method: 'POST', body: JSON.stringify({joint, cmd, value, current, text})});
+}
+
+function upload(j) {
+  const file = document.getElementById(j + '_file').files[0];
+  if (file) file.text().then(t => send(j, 'upload', 0, 0, t));
+}
+
+document.getElementById('joints').innerHTML = JOINTS.map(j => `
+  <div class="joint"><b>${j}</b>
+    <pre id="${j}_status"></pre>
+    <div class="row">
+      <button onclick="send('${j}', 'idle')">Idle (brake on)</button>
+      <button onclick="send('${j}', 'free')">Free (brake off)</button>
+    </div>
+    <div class="row">Open loop: vel <input type="number" id="${j}_olv" value="1" step="0.5"> motor turn/s,
+      <input type="number" id="${j}_olc" value="1" step="0.1" max="2"> A
+      <button onclick="send('${j}', 'open_loop', val('${j}_olv'), val('${j}_olc'))">go</button></div>
+    <div class="row">Velocity: <input type="number" id="${j}_vel" value="5"> deg/s
+      <button onclick="send('${j}', 'velocity', val('${j}_vel'))">go</button>
+      <button onclick="send('${j}', 'velocity', 0)">hold</button></div>
+    <div class="row">Position: <input type="number" id="${j}_pos" value="0"> deg from vertical
+      <button onclick="send('${j}', 'position', val('${j}_pos'))">go</button></div>
+    <div class="row">
+      <button onclick="send('${j}', 'zero')">Set zero (vertical)</button>
+      <button onclick="send('${j}', 'calibrate')">Calibrate</button>
+      Encoder: <button onclick="send('${j}', 'spi', 1)">SPI</button>
+      <button onclick="send('${j}', 'spi', 0)">onboard</button>
+    </div>
+    <div class="row">Config: <input type="file" id="${j}_file" accept=".json">
+      <button onclick="upload('${j}')">upload</button></div>
+  </div>`).join('');
+
+const fmt = (x, d = 1) => x === null || x === undefined ? '-' : x.toFixed(d);
+let rampShown = false;
+
+async function poll() {
+  try {
+    const s = await (await fetch('/status')).json();
+    const fresh = s.age !== null && s.age < 1.0;
+    document.getElementById('link').textContent = fresh ? '' : 'NO STATUS FROM odrive_can';
+    if (s.mode) {
+      document.getElementById('msg').textContent = s.message;
+      if (!rampShown) { document.getElementById('ramp').value = s.ramp_deg_s2; rampShown = true; }
+      JOINTS.forEach((j, i) => {
+        const brake = !s.brake_connected[i] ? 'not connected' : s.brake_engaged[i] ? 'ENGAGED' : 'released';
+        document.getElementById(j + '_status').textContent =
+          `mode    ${s.mode[i]}\n` +
+          `odrive  ${s.alive[i] ? s.odrive[i] : 'NO HEARTBEAT'}\n` +
+          `angle   ${fmt(s.angle_deg[i], 2)} deg   vel ${fmt(s.vel_deg_s[i], 2)} deg/s\n` +
+          `pos     ${fmt(s.pos_turns[i], 4)} turns   encoder ${s.spi[i] ? 'SPI (load side)' : 'onboard'}\n` +
+          `brake   ${brake}`;
+      });
+    }
+  } catch (e) {
+    document.getElementById('link').textContent = 'NO CONNECTION TO arm_gui';
+  }
+  setTimeout(poll, 200);
+}
+poll();
+</script>
+</body>
+</html>

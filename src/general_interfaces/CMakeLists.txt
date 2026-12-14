@@ -18,6 +18,9 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ArmBrakeState.msg"
   "msg/MasterArmCommand.msg"
   "msg/MasterWristCommand.msg"
+  "msg/ArmCommand.msg"
+  "msg/ArmStatus.msg"
+  "srv/OdriveConfig.srv"
 )
 
 if(BUILD_TESTING)
